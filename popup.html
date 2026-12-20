@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Baby Fedora</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/terminal.svg" width="36" height="36" alt="">
+      <h1>Baby Fedora</h1>
+      <select id="topic" aria-label="Filter commands">
+        <option value="">All topics</option>
+        <option value="favorites">Favorites</option>
+        <option value="Custom">Custom</option>
+      </select>
+      <button id="add" class="primary" type="button" aria-label="Add custom command" title="Add custom command">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+        Add
+      </button>
+      <label class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" placeholder="Search commands or descriptions"
+               aria-label="Search commands or descriptions" autocomplete="off" spellcheck="false" autofocus>
+      </label>
+    </header>
+
+    <main aria-label="Commands"></main>
+
+    <dialog aria-labelledby="editor-title">
+      <form autocomplete="off">
+        <h2 id="editor-title">Add custom command</h2>
+        <label for="command">Command</label>
+        <textarea id="command" rows="3" required spellcheck="false" autofocus placeholder="uptime -p"></textarea>
+        <label for="description">Description <span>(optional)</span></label>
+        <input id="description" type="text" placeholder="Show system uptime">
+        <p>Saved in this browser profile. Leave out passwords and tokens.</p>
+        <div id="error" role="alert"></div>
+        <div class="editor-actions">
+          <button type="button" id="delete" hidden>Delete</button>
+          <button type="button" id="cancel">Cancel</button>
+          <button type="submit" class="primary">Save command</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="edit">
+      <button class="edit" type="button" title="Edit custom command">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M15 5l4 4M3 21l5-1L21 7a1.4 1.4 0 0 0 0-2l-2-2a1.4 1.4 0 0 0-2 0L4 16Z"/>
+        </svg>
+      </button>
+    </template>
+
+    <template id="row">
+      <div class="command">
+        <div>
+          <code></code>
+          <div class="description"></div>
+          <div class="warning"></div>
+        </div>
+        <div class="actions">
+          <button class="favorite" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1Z"/>
+            </svg>
+          </button>
+          <button class="copy" type="button" title="Copy command">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+              <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <footer>
+      <span role="status"></span>
+      <span id="hint"><kbd>Enter</kbd> Copy first result</span>
+    </footer>
+  </body>
+</html>
